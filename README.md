@@ -1,149 +1,149 @@
 # Mini-OG-Poke
 
-一个智能邮件到 iMessage 卡片的转换工具，能够自动分析邮件内容并生成可视化的 OG 卡片。
+An intelligent email-to-iMessage card conversion tool that automatically analyzes email content and generates visual OG cards.
 
-## 项目概述
+## Project Overview
 
-当用户收到邮件后，系统会：
-1. 解析邮件内容（基于 Gmail API 格式）
-2. 使用 OpenAI 提取关键信息
-3. 生成美观的 OG 卡片
-4. 通过 iMessage 发送给用户
+When a user receives an email, the system will:
+1. Parse email content (based on Gmail API format)
+2. Use OpenAI to extract key information
+3. Generate beautiful OG cards
+4. Send to users via iMessage
 
-用户可以直接在 iMessage 中查看邮件的重要信息，无需打开邮件应用。
+Users can view important email information directly in iMessage without opening the email app.
 
-## 核心功能
+## Core Features
 
-### 📧 邮件解析
-- 支持 Gmail API 邮件格式（multipart/mixed）
-- 提取纯文本和 HTML 内容
-- 处理邮件附件信息
-- 解析发件人、收件人、主题等元数据
+### 📧 Email Parsing
+- Supports Gmail API email format (multipart/mixed)
+- Extracts plain text and HTML content
+- Processes email attachment information
+- Parses sender, recipient, subject and other metadata
 
-### 🤖 AI 信息提取
-使用 OpenAI GPT 分析邮件内容，提取：
-- **重要性等级** - 紧急/重要/普通
-- **内容摘要** - 核心信息概括
-- **行动项** - 需要用户执行的任务
-- **发件人重要性** - 基于发件人身份判断优先级
-- **邮件类型** - 工作/个人/营销/通知等
+### 🤖 AI Information Extraction
+Uses OpenAI GPT to analyze email content and extract:
+- **Importance Level** - Urgent/Important/Normal
+- **Content Summary** - Core information overview
+- **Action Items** - Tasks that users need to execute
+- **Sender Importance** - Priority based on sender identity
+- **Email Type** - Work/Personal/Marketing/Notification, etc.
 
-### 🎨 OG 卡片生成
-- 响应式设计，适配不同设备
-- 根据邮件类型使用不同视觉样式
-- 显示关键信息：发件人、主题、摘要、重要性
-- 支持自定义模板和主题
+### 🎨 OG Card Generation
+- Responsive design, adapts to different devices
+- Uses different visual styles based on email type
+- Displays key information: sender, subject, summary, importance
+- Supports custom templates and themes
 
-### 📱 iMessage 集成
-- 自动发送生成的卡片到 iMessage
-- 支持实时推送
-- 保持卡片格式和交互性
+### 📱 iMessage Integration
+- Automatically sends generated cards to iMessage
+- Supports real-time push notifications
+- Maintains card format and interactivity
 
-## 技术栈
+## Tech Stack
 
-- **前端**: Next.js 15, React 19, TypeScript, Tailwind CSS
-- **后端**: Next.js API Routes
+- **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS
+- **Backend**: Next.js API Routes
 - **AI**: OpenAI GPT API
-- **图像生成**: @vercel/og 或 Canvas API
-- **消息推送**: iMessage API 或 Mac Messages 集成
+- **Image Generation**: @vercel/og or Canvas API
+- **Message Push**: iMessage API or Mac Messages integration
 
-## 项目结构
+## Project Structure
 
 ```
 mini-og-poke/
 ├── app/
 │   ├── api/
-│   │   ├── process-email/     # 邮件处理 API
-│   │   ├── extract-info/      # OpenAI 信息提取
-│   │   ├── generate-og/       # OG 卡片生成
-│   │   └── send-imessage/     # iMessage 发送
+│   │   ├── process-email/     # Email processing API
+│   │   ├── extract-info/      # OpenAI information extraction
+│   │   ├── generate-og/       # OG card generation
+│   │   └── send-imessage/     # iMessage sending
 │   ├── components/
-│   │   ├── EmailCard.tsx      # 邮件卡片组件
-│   │   ├── PreviewMode.tsx    # 预览界面
-│   │   └── ConfigPanel.tsx    # 配置面板
+│   │   ├── EmailCard.tsx      # Email card component
+│   │   ├── PreviewMode.tsx    # Preview interface
+│   │   └── ConfigPanel.tsx    # Configuration panel
 │   └── lib/
-│       ├── openai.ts          # OpenAI 配置和工具
-│       ├── email-parser.ts    # 邮件解析工具
-│       ├── og-generator.ts    # OG 卡片生成
-│       └── imessage.ts        # iMessage 集成
+│       ├── openai.ts          # OpenAI configuration and tools
+│       ├── email-parser.ts    # Email parsing tools
+│       ├── og-generator.ts    # OG card generation
+│       └── imessage.ts        # iMessage integration
 ├── public/
-│   └── template.json          # 示例邮件数据
+│   └── template.json          # Sample email data
 └── types/
-    └── email.ts               # TypeScript 类型定义
+    └── email.ts               # TypeScript type definitions
 ```
 
-## 数据流程
+## Data Flow
 
 ```mermaid
 graph TD
-    A[Gmail API 邮件] --> B[邮件解析器]
-    B --> C[提取文本内容]
-    C --> D[OpenAI 分析]
-    D --> E[结构化信息]
-    E --> F[OG 卡片生成]
-    F --> G[iMessage 发送]
-    G --> H[用户接收卡片]
+    A[Gmail API Email] --> B[Email Parser]
+    B --> C[Extract Text Content]
+    C --> D[OpenAI Analysis]
+    D --> E[Structured Information]
+    E --> F[OG Card Generation]
+    F --> G[iMessage Sending]
+    G --> H[User Receives Card]
 ```
 
-## 示例邮件数据
+## Sample Email Data
 
-项目中的 `public/template.json` 包含了一个完整的 Gmail API 邮件示例：
+The `public/template.json` in the project contains a complete Gmail API email example:
 
-- **发件人**: Marvin von Hagen (hagen@mit.edu)
-- **主题**: [HackMIT-easy] Bill of Sale
-- **内容**: 包含附件的工作邮件
-- **附件**: 2个 PDF 文件
+- **Sender**: Marvin von Hagen (hagen@mit.edu)
+- **Subject**: [HackMIT-easy] Bill of Sale
+- **Content**: Work email with attachments
+- **Attachments**: 2 PDF files
 
-## 开发计划
+## Development Plan
 
-### Phase 1: 核心功能
-- [ ] 邮件解析 API
-- [ ] OpenAI 信息提取
-- [ ] 基础 OG 卡片生成
-- [ ] 测试界面
+### Phase 1: Core Features
+- [x] Email parsing API
+- [x] OpenAI information extraction
+- [x] Basic OG card generation
+- [x] Test interface
 
-### Phase 2: 集成和优化
-- [ ] iMessage 集成
-- [ ] 邮件webhook 设置
-- [ ] 错误处理和日志
-- [ ] 性能优化
+### Phase 2: Integration and Optimization
+- [ ] iMessage integration
+- [ ] Email webhook setup
+- [ ] Error handling and logging
+- [ ] Performance optimization
 
-### Phase 3: 增强功能
-- [ ] 自定义模板
-- [ ] 用户配置界面
-- [ ] 批量处理
-- [ ] 分析和统计
+### Phase 3: Enhanced Features
+- [ ] Custom templates
+- [ ] User configuration interface
+- [ ] Batch processing
+- [ ] Analytics and statistics
 
-## 环境变量
+## Environment Variables
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-## 快速开始
+## Quick Start
 
 ```bash
-# 安装依赖
+# Install dependencies
 npm install
 
-# 开发模式
+# Development mode
 npm run dev
 
-# 构建项目
+# Build project
 npm run build
 
-# 启动生产服务
+# Start production server
 npm start
 ```
 
-## API 端点
+## API Endpoints
 
-- `POST /api/process-email` - 处理邮件数据
-- `POST /api/extract-info` - OpenAI 信息提取
-- `GET /api/generate-og` - 生成 OG 卡片
-- `POST /api/send-imessage` - 发送到 iMessage
+- `POST /api/process-email` - Process email data
+- `POST /api/extract-info` - OpenAI information extraction
+- `GET /api/generate-og` - Generate OG cards
+- `POST /api/send-imessage` - Send to iMessage
 
-## 贡献
+## Contributing
 
-欢迎提交 Issue 和 Pull Request 来完善这个项目！
+Issues and Pull Requests are welcome to improve this project!

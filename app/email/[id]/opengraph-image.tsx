@@ -67,13 +67,35 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const { id } = await params;
   const emailData = await getEmailData(id);
 
-  // Load OpenRunde font
-  const openRundeRegular = await readFile(
-    join(process.cwd(), 'public/fonts/OpenRunde-Regular.woff'),
-  );
-  const openRundeSemibold = await readFile(
-    join(process.cwd(), 'public/fonts/OpenRunde-Semibold.woff'),
-  );
+  // Font loading - conditional based on environment
+  let fontConfig: Array<{ name: string; data: Buffer; style: 'normal'; weight: 400 | 600 }> = [];
+  
+  try {
+    const openRundeRegular = await readFile(
+      join(process.cwd(), 'public/fonts/OpenRunde-Regular.woff'),
+    );
+    const openRundeSemibold = await readFile(
+      join(process.cwd(), 'public/fonts/OpenRunde-Semibold.woff'),
+    );
+    
+    fontConfig = [
+      {
+        name: 'OpenRunde',
+        data: openRundeRegular,
+        style: 'normal',
+        weight: 400,
+      },
+      {
+        name: 'OpenRunde',
+        data: openRundeSemibold,
+        style: 'normal',
+        weight: 600,
+      },
+    ];
+  } catch (error) {
+    console.warn('Custom fonts not available, using system fonts:', error);
+    // Empty fontConfig will use system fonts
+  }
 
 
 
@@ -105,20 +127,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       ),
       {
         ...size,
-        fonts: [
-          {
-            name: 'OpenRunde',
-            data: openRundeRegular,
-            style: 'normal',
-            weight: 400,
-          },
-          {
-            name: 'OpenRunde',
-            data: openRundeSemibold,
-            style: 'normal',
-            weight: 600,
-          },
-        ],
+        fonts: fontConfig,
       }
     );
   }
@@ -274,20 +283,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     cardComponent,
     {
       ...size,
-      fonts: [
-        {
-          name: 'OpenRunde',
-          data: openRundeRegular,
-          style: 'normal',
-          weight: 400,
-        },
-        {
-          name: 'OpenRunde',
-          data: openRundeSemibold,
-          style: 'normal',
-          weight: 600,
-        },
-      ],
+      fonts: fontConfig,
     }
   );
 }
