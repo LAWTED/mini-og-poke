@@ -46,6 +46,30 @@ export interface ExtractedEmailInfo {
   hasAttachments: boolean;
   attachmentCount: number;
   estimatedReadTime: number;
+  
+  // Flight-specific fields
+  flightNumber?: string;
+  departure?: {
+    airport: string;
+    time: string;
+    date: string;
+  };
+  arrival?: {
+    airport: string;
+    time: string;
+    date: string;
+  };
+  
+  // Activity/Event-specific fields
+  eventDetails?: {
+    eventName: string;
+    eventDate: string;
+    startTime: string;
+    endTime: string;
+    timezone: string;
+    location: string;
+    rsvpRequired: boolean;
+  };
 }
 
 export interface OGCardData extends ExtractedEmailInfo {

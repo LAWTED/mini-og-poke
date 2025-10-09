@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { EmailData } from '../../../types/email';
 import { parseEmailForProcessing } from '../../lib/email-parser';
 import { extractEmailInfo } from '../../lib/openai';
+import { generateEmailId, storeEmail } from '../../lib/email-store';
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,6 +21,9 @@ export async function POST(request: NextRequest) {
     // 使用 OpenAI 提取信息
     const extractedInfo = await extractEmailInfo(parsedEmail);
     
+    // 生成唯一 ID
+    const emailId = generateEmailId(emailData.subject, emailData.sender.email);
+    
     // 组合完整的卡片数据
     const cardData = {
       ...extractedInfo,
@@ -29,7 +33,14 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString(),
     };
 
-    return NextResponse.json(cardData);
+    // 存储邮件数据
+    storeEmail(emailId, cardData);
+
+    // 返回数据包含 ID
+    return NextResponse.json({
+      id: emailId,
+      ...cardData,
+    });
   } catch (error) {
     console.error('Error extracting email info:', error);
     return NextResponse.json(

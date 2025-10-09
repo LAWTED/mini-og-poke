@@ -1,0 +1,86 @@
+{
+  "id": "FLIGHT_CONFIRMATION_001",
+  "sender": {
+    "name": "United Airlines",
+    "email": "noreply@united.com"
+  },
+  "recipients": ["passenger@example.com"],
+  "cc": [],
+  "subject": "Flight Confirmation - UA 1234 San Francisco to New York",
+  "snippet": "Your flight is confirmed! UA 1234 departing SFO at 8:30 AM on March 15, 2024. Check-in opens 24 hours before departure. Please arrive at the airport 2 hours early for domestic flights.",
+  "payload": {
+    "partId": "",
+    "mimeType": "multipart/mixed",
+    "filename": "",
+    "content": "",
+    "headers": [
+      "Delivered-To: passenger@example.com",
+      "Received: by mail.google.com with SMTP id abc123; Thu, 14 Mar 2024 15:30:00 -0700 (PDT)",
+      "From: United Airlines <noreply@united.com>",
+      "Date: Thu, 14 Mar 2024 15:30:00 -0700",
+      "Subject: Flight Confirmation - UA 1234 San Francisco to New York",
+      "To: passenger@example.com",
+      "Content-Type: multipart/mixed; boundary=\"flight_boundary_123\""
+    ],
+    "parts": [
+      {
+        "partId": "0",
+        "mimeType": "multipart/alternative",
+        "filename": "",
+        "content": "",
+        "headers": [
+          "Content-Type: multipart/alternative; boundary=\"alt_boundary_456\""
+        ],
+        "parts": [
+          {
+            "partId": "0.0",
+            "mimeType": "text/plain",
+            "filename": "",
+            "content": "Dear Valued Customer,\r\n\r\nYour flight is confirmed!\r\n\r\nFlight Details:\r\n- Flight Number: UA 1234\r\n- Date: Friday, March 15, 2024\r\n- Departure: San Francisco (SFO) at 8:30 AM PST\r\n- Arrival: John F. Kennedy (JFK) at 5:45 PM EST\r\n- Seat: 12A (Window)\r\n- Confirmation Code: ABC123\r\n\r\nImportant Reminders:\r\n✈️ Check-in opens 24 hours before departure\r\n🕐 Arrive at airport 2 hours early for domestic flights\r\n📱 Download the United app for mobile boarding pass\r\n🧳 Baggage allowance: 1 carry-on + 1 personal item included\r\n\r\nWeather Alert: Light rain expected in NYC. Pack accordingly!\r\n\r\nNeed to make changes? Visit united.com or call 1-800-UNITED-1\r\n\r\nThank you for choosing United Airlines!\r\n\r\nSafe travels,\r\nUnited Airlines Team",
+            "headers": [
+              "Content-Type: text/plain; charset=\"UTF-8\"",
+              "Content-Transfer-Encoding: quoted-printable"
+            ]
+          },
+          {
+            "partId": "0.1",
+            "mimeType": "text/html",
+            "filename": "",
+            "content": "<div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;\"><div style=\"background: #1e3a8a; color: white; padding: 20px; text-align: center;\"><h1>✈️ Flight Confirmed</h1></div><div style=\"padding: 20px; background: #f8fafc;\"><h2>Flight Details</h2><div style=\"background: white; padding: 15px; border-radius: 8px; margin: 10px 0;\"><strong>Flight:</strong> UA 1234<br><strong>Date:</strong> Friday, March 15, 2024<br><strong>Departure:</strong> San Francisco (SFO) at 8:30 AM PST<br><strong>Arrival:</strong> John F. Kennedy (JFK) at 5:45 PM EST<br><strong>Seat:</strong> 12A (Window)<br><strong>Confirmation:</strong> ABC123</div><h2>Important Reminders</h2><ul><li>✈️ Check-in opens 24 hours before departure</li><li>🕐 Arrive at airport 2 hours early</li><li>📱 Download the United app for mobile boarding pass</li><li>🧳 1 carry-on + 1 personal item included</li></ul><div style=\"background: #fef3c7; border: 1px solid #f59e0b; padding: 10px; border-radius: 6px; margin: 15px 0;\"><strong>Weather Alert:</strong> Light rain expected in NYC. Pack accordingly!</div><p>Need to make changes? Visit <a href=\"https://united.com\">united.com</a> or call 1-800-UNITED-1</p></div></div>",
+            "headers": [
+              "Content-Type: text/html; charset=\"UTF-8\"",
+              "Content-Transfer-Encoding: quoted-printable"
+            ]
+          }
+        ]
+      },
+      {
+        "partId": "1",
+        "mimeType": "application/pdf",
+        "filename": "boarding-pass-ua1234.pdf",
+        "content": "",
+        "headers": [
+          "Content-Type: application/pdf; name=\"boarding-pass-ua1234.pdf\"",
+          "Content-Disposition: attachment; filename=\"boarding-pass-ua1234.pdf\"",
+          "Content-Transfer-Encoding: base64",
+          "Content-ID: <boarding_pass_001>",
+          "X-Attachment-Id: boarding_pass_001"
+        ],
+        "attachmentLink": "https://drive.google.com/uc?export=download&id=boarding_pass_ua1234"
+      },
+      {
+        "partId": "2",
+        "mimeType": "application/pdf",
+        "filename": "baggage-policy.pdf",
+        "content": "",
+        "headers": [
+          "Content-Type: application/pdf; name=\"baggage-policy.pdf\"",
+          "Content-Disposition: attachment; filename=\"baggage-policy.pdf\"",
+          "Content-Transfer-Encoding: base64",
+          "Content-ID: <baggage_policy_001>",
+          "X-Attachment-Id: baggage_policy_001"
+        ]
+      }
+    ]
+  }
+}

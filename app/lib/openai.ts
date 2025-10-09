@@ -12,32 +12,68 @@ export async function extractEmailInfo(emailContent: {
   attachments: { count: number; files: string[] };
 }): Promise<ExtractedEmailInfo> {
   const prompt = `
-请分析以下邮件内容，并以JSON格式返回结构化信息：
+Please analyze the following email content and return structured information in JSON format:
 
-发件人: ${emailContent.sender.name} (${emailContent.sender.email})
-主题: ${emailContent.subject}
-内容: ${emailContent.content}
-附件数量: ${emailContent.attachments.count}
-附件文件: ${emailContent.attachments.files.join(', ')}
+From: ${emailContent.sender.name} (${emailContent.sender.email})
+Subject: ${emailContent.subject}
+Content: ${emailContent.content}
+Attachment Count: ${emailContent.attachments.count}
+Attachment Files: ${emailContent.attachments.files.join(', ')}
 
-请提取以下信息并返回JSON格式：
+Please extract the following information and return in JSON format. For flight emails, include flight-specific fields:
+
 {
   "importance": "urgent|important|normal|low",
-  "summary": "邮件核心内容的简洁摘要（不超过100字）",
-  "actionItems": ["需要执行的具体行动项"],
+  "summary": "Brief summary of the email's core content (max 150 characters)",
+  "actionItems": ["Specific action items that need to be executed"],
   "emailType": "work|personal|marketing|notification|system",
   "senderImportance": "high|medium|low",
   "hasAttachments": boolean,
   "attachmentCount": number,
-  "estimatedReadTime": number
+  "estimatedReadTime": number,
+  
+  // Flight-specific fields (only include if this is a flight-related email)
+  "flightNumber": "Flight number (e.g., UA28, AA123)",
+  "departure": {
+    "airport": "3-letter departure airport code (e.g., SIN, LAX)",
+    "time": "Departure time (e.g., 21:28, 8:30 AM)",
+    "date": "Departure date (e.g., 2024-10-06, March 15)"
+  },
+  "arrival": {
+    "airport": "3-letter arrival airport code (e.g., SFO, JFK)", 
+    "time": "Arrival time",
+    "date": "Arrival date"
+  },
+  
+  // Activity/Event-specific fields (only include if this is an event invitation)
+  "eventDetails": {
+    "eventName": "Name of the event (e.g., MIMS Open House, Conference)",
+    "eventDate": "Event date (YYYY-MM-DD format)",
+    "startTime": "Start time (e.g., 9:00, 9:00am)",
+    "endTime": "End time (e.g., 11:30, 11:30am)",
+    "timezone": "Timezone (e.g., PST, EST)",
+    "location": "Event location",
+    "rsvpRequired": boolean
+  }
 }
 
-判断标准：
-- importance: urgent(需立即处理), important(重要但不紧急), normal(一般), low(不重要)
-- emailType: work(工作相关), personal(个人), marketing(营销), notification(通知), system(系统)
-- senderImportance: 根据发件人域名和内容判断重要性
-- actionItems: 提取邮件中明确需要收件人执行的任务
-- summary: 用中文简洁概括邮件要点
+Evaluation Criteria:
+- importance: urgent (requires immediate action), important (important but not urgent), normal (general), low (not important)
+- emailType: work (work-related), personal (personal), marketing (promotional), notification (system notifications), system (system emails)
+- senderImportance: Judge importance based on sender domain and content
+- actionItems: Extract specific tasks that the recipient needs to perform
+- summary: Concisely summarize the email's key points in English
+
+For flight emails:
+- Extract flight numbers in format like "UA28", "AA123" (airline code + number)
+- Airport codes should be 3-letter IATA codes in uppercase (SIN, SFO, JFK, LAX, etc.)
+- Times should be in 24-hour format when possible, or include AM/PM
+- Dates should be parseable (prefer YYYY-MM-DD format when possible)
+
+For activity/event emails:
+- Extract event names, dates, times, and RSVP requirements
+- Format times consistently (e.g., "9:00", "11:30am")
+- Include timezone information when available
 `;
 
   try {
@@ -78,7 +114,7 @@ export async function extractEmailInfo(emailContent: {
     }
 
     // 确保必要字段存在
-    return {
+    const result: ExtractedEmailInfo = {
       importance: extractedInfo.importance || 'normal',
       summary: extractedInfo.summary || emailContent.content.slice(0, 100) + '...',
       actionItems: extractedInfo.actionItems || [],
@@ -88,6 +124,24 @@ export async function extractEmailInfo(emailContent: {
       attachmentCount: emailContent.attachments.count,
       estimatedReadTime: extractedInfo.estimatedReadTime || Math.max(1, Math.ceil(emailContent.content.split(' ').length / 200)),
     };
+    
+    // 添加可选的飞行信息
+    if (extractedInfo.flightNumber) {
+      result.flightNumber = extractedInfo.flightNumber;
+    }
+    if (extractedInfo.departure) {
+      result.departure = extractedInfo.departure;
+    }
+    if (extractedInfo.arrival) {
+      result.arrival = extractedInfo.arrival;
+    }
+    
+    // 添加可选的活动信息
+    if (extractedInfo.eventDetails) {
+      result.eventDetails = extractedInfo.eventDetails;
+    }
+    
+    return result;
   } catch (error) {
     console.error('OpenAI API error:', error);
     

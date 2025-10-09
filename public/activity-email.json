@@ -1,0 +1,34 @@
+{
+  "id": "ACTIVITY_EVENT_001",
+  "sender": {
+    "name": "Julia Sprague",
+    "email": "julia.sprague@berkeley.edu"
+  },
+  "recipients": ["mingze@example.com"],
+  "cc": [],
+  "subject": "Virtual MIMS Open House Tomorrow - RSVP & Event Details",
+  "snippet": "We are excited to meet you tomorrow at our Virtual MIMS Open House! Multiple sessions including information sessions, breakout sessions, sample lecture, and diversity presentation.",
+  "payload": {
+    "partId": "",
+    "mimeType": "multipart/mixed",
+    "filename": "",
+    "content": "",
+    "headers": [
+      "From: Julia Sprague <julia.sprague@berkeley.edu>",
+      "To: mingze@example.com", 
+      "Subject: Virtual MIMS Open House Tomorrow - RSVP & Event Details",
+      "Date: Tue, 08 Oct 2024 15:30:00 -0700"
+    ],
+    "parts": [
+      {
+        "partId": "0",
+        "mimeType": "text/plain",
+        "filename": "",
+        "content": "Hello Mingze,\r\n\r\nWe are excited to meet you tomorrow at our Virtual MIMS Open House!\r\n\r\nTime    Session\r\n9:00-10:00am    Information Session with MIMS Students and Alumni\r\n10:00-10:40am    Breakout Session with MIMS Students\r\n10:40-11:15am    Sample Lecture with Prof David Bamman\r\n11:15-11:30am    Our Diversity: You Belong at Berkeley\r\n11:30am    Closing Remarks\r\n\r\nIf you have not already done so, please take a moment to RSVP below.\r\n\r\nRSVP Here\r\n\r\nHere are some tips to maximize your virtual experience:\r\n\r\n• Make sure you have strong internet connectivity, and test your audio and video via this zoom test room.\r\n• If you are having connectivity issues, we recommend you switch to phone audio. Please follow these instructions to join a meeting by phone.\r\n• Use gallery view to see thumbnail displays of participants in a grid pattern. You can switch your view by clicking \"Gallery View\" on the top right corner of your screen or by following these instructions.\r\n• For sessions that do not require video and audio, please turn these features off.\r\n\r\nWe look forward to meeting you tomorrow!\r\n\r\nWarmly,\r\nJulia\r\n\r\nJulia Sprague\r\nSenior Director of Admissions\r\nUC Berkeley School of Information",
+        "headers": [
+          "Content-Type: text/plain; charset=\"UTF-8\""
+        ]
+      }
+    ]
+  }
+}
