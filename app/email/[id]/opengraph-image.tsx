@@ -132,9 +132,11 @@ export default async function Image({ params }: { params: Promise<{ id: string }
        emailData.summary.toLowerCase().includes('airline'))) {
     // Use FlightOG for flight-related emails
     cardComponent = <FlightOG emailData={emailData} size={size} />;
-  } else if (emailData.emailType === 'work' &&
+  } else if ((emailData.emailType === 'work' || emailData.emailType === 'notification') &&
              (emailData.subject.toLowerCase().includes('meeting') ||
               emailData.subject.toLowerCase().includes('event') ||
+              emailData.subject.toLowerCase().includes('open house') ||
+              emailData.subject.toLowerCase().includes('mims') ||
               emailData.summary.toLowerCase().includes('team') ||
               emailData.summary.toLowerCase().includes('activity'))) {
     // Use ActivityOG for activity/meeting emails

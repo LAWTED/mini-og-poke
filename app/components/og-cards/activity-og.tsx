@@ -55,6 +55,8 @@ export function ActivityOG({ emailData }: ActivityOGProps) {
           position: "relative",
           overflow: "hidden",
           marginBottom: "10px",
+          display: "flex",
+          flexDirection: "column",
         }}
       >
         {/* Berkeley Header */}
@@ -70,10 +72,9 @@ export function ActivityOG({ emailData }: ActivityOGProps) {
             alignItems: "center",
             justifyContent: "space-between",
             padding: "0 40px",
-            zIndex: 2,
           }}
         >
-          <div style={{ color: "#ffffff", fontSize: "28px", fontWeight: "bold" }}>
+          <div style={{ color: "#ffffff", fontSize: "28px", fontWeight: "bold", display: "flex", flexDirection: "column" }}>
             Berkeley
             <div style={{ fontSize: "14px", fontWeight: "normal", opacity: 0.9 }}>
               SCHOOL OF INFORMATION
@@ -139,7 +140,6 @@ export function ActivityOG({ emailData }: ActivityOGProps) {
             color: "#ffffff",
             textShadow: "0 4px 20px rgba(0,0,0,0.5)",
             letterSpacing: "8px",
-            zIndex: 1,
           }}
         >
           EVENTS
