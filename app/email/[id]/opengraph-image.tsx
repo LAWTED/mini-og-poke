@@ -70,10 +70,10 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 
   try {
     const openRundeRegularResponse = await fetch(
-      new URL('/fonts/OpenRunde-Regular.woff', import.meta.url)
+      new URL('/public/fonts/OpenRunde-Regular.woff', import.meta.url)
     );
     const openRundeSemiboldResponse = await fetch(
-      new URL('/fonts/OpenRunde-Semibold.woff', import.meta.url)
+      new URL('/public/fonts/OpenRunde-Semibold.woff', import.meta.url)
     );
 
     const openRundeRegular = await openRundeRegularResponse.arrayBuffer();
