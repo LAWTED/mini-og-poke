@@ -65,38 +65,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const { id } = await params;
   const emailData = await getEmailData(id);
 
-  // Font loading - conditional based on environment
-  let fontConfig: Array<{ name: string; data: ArrayBuffer; style: 'normal'; weight: 400 | 600 }> = [];
-
-  try {
-    const openRundeRegularResponse = await fetch(
-      new URL('/public/fonts/OpenRunde-Regular.woff', import.meta.url)
-    );
-    const openRundeSemiboldResponse = await fetch(
-      new URL('/public/fonts/OpenRunde-Semibold.woff', import.meta.url)
-    );
-
-    const openRundeRegular = await openRundeRegularResponse.arrayBuffer();
-    const openRundeSemibold = await openRundeSemiboldResponse.arrayBuffer();
-
-    fontConfig = [
-      {
-        name: 'OpenRunde',
-        data: openRundeRegular,
-        style: 'normal',
-        weight: 400,
-      },
-      {
-        name: 'OpenRunde',
-        data: openRundeSemibold,
-        style: 'normal',
-        weight: 600,
-      },
-    ];
-  } catch (error) {
-    console.warn('Custom fonts not available, using system fonts:', error);
-    // Empty fontConfig will use system fonts
-  }
+  // Use system fonts for better compatibility across environments
 
 
 
@@ -114,7 +83,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             justifyContent: 'center',
             backgroundColor: '#1f2937',
             color: 'white',
-            fontFamily: 'OpenRunde, system-ui, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
           }}
         >
           <div style={{ display: 'flex', fontSize: '144px', marginBottom: '40px' }}>📧</div>
@@ -128,7 +97,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       ),
       {
         ...size,
-        fonts: fontConfig,
+        // Use system fonts
       }
     );
   }
@@ -161,7 +130,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           display: 'flex',
           flexDirection: 'column',
           backgroundColor: '#0f172a',
-          fontFamily: 'OpenRunde, system-ui, sans-serif',
+          fontFamily: 'system-ui, sans-serif',
           color: 'white',
           padding: '80px',
           gap: '60px',
@@ -284,7 +253,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     cardComponent,
     {
       ...size,
-      fonts: fontConfig,
+      // Use system fonts for better compatibility
     }
   );
 }
