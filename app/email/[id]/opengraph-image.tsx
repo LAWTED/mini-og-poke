@@ -1,6 +1,4 @@
 import { ImageResponse } from 'next/og';
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import { getEmail } from '../../lib/global-store';
 import { FlightOG } from '../../components/og-cards/flight-og';
 import { ActivityOG } from '../../components/og-cards/activity-og';
@@ -68,16 +66,19 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const emailData = await getEmailData(id);
 
   // Font loading - conditional based on environment
-  let fontConfig: Array<{ name: string; data: Buffer; style: 'normal'; weight: 400 | 600 }> = [];
-  
+  let fontConfig: Array<{ name: string; data: ArrayBuffer; style: 'normal'; weight: 400 | 600 }> = [];
+
   try {
-    const openRundeRegular = await readFile(
-      join(process.cwd(), 'public/fonts/OpenRunde-Regular.woff'),
+    const openRundeRegularResponse = await fetch(
+      new URL('/fonts/OpenRunde-Regular.woff', import.meta.url)
     );
-    const openRundeSemibold = await readFile(
-      join(process.cwd(), 'public/fonts/OpenRunde-Semibold.woff'),
+    const openRundeSemiboldResponse = await fetch(
+      new URL('/fonts/OpenRunde-Semibold.woff', import.meta.url)
     );
-    
+
+    const openRundeRegular = await openRundeRegularResponse.arrayBuffer();
+    const openRundeSemibold = await openRundeSemiboldResponse.arrayBuffer();
+
     fontConfig = [
       {
         name: 'OpenRunde',
