@@ -75,8 +75,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     join(process.cwd(), 'public/fonts/OpenRunde-Semibold.woff'),
   );
 
-  // Flight card image URL for flight emails
-  const flightCardImageUrl = 'https://mini-og-poke.vercel.app/flight-card.jpg';
+
 
   if (!emailData) {
     // Return a default "not found" image
@@ -132,7 +131,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
        emailData.summary.toLowerCase().includes('flight') ||
        emailData.summary.toLowerCase().includes('airline'))) {
     // Use FlightOG for flight-related emails
-    cardComponent = <FlightOG emailData={emailData} size={size} flightCardImage={flightCardImageUrl} />;
+    cardComponent = <FlightOG emailData={emailData} size={size} />;
   } else if (emailData.emailType === 'work' &&
              (emailData.subject.toLowerCase().includes('meeting') ||
               emailData.subject.toLowerCase().includes('event') ||

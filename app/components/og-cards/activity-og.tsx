@@ -233,7 +233,7 @@ export function ActivityOG({ emailData }: ActivityOGProps) {
   );
 }
 
-function extractEventName(provided?: string, subject?: string, summary?: string): string {
+function extractEventName(provided?: string, subject?: string, _summary?: string): string {
   if (provided && provided.trim()) return provided;
   
   // Try to extract from subject
@@ -249,7 +249,7 @@ function extractEventName(provided?: string, subject?: string, summary?: string)
   return 'UCB MIMS';
 }
 
-function extractEventSubtitle(subject?: string, summary?: string): string {
+function extractEventSubtitle(subject?: string, _summary?: string): string {
   if (subject) {
     if (subject.toLowerCase().includes('open house')) return 'open house invite';
     if (subject.toLowerCase().includes('conference')) return 'conference invite';

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { FlightOG } from '../components/og-cards/flight-og';
 import { ActivityOG } from '../components/og-cards/activity-og';
 
@@ -53,7 +54,7 @@ export default function Dashboard() {
     return selectedCard === 'flight' ? flightConfig : activityConfig;
   };
 
-  const updateConfig = (key: string, value: any) => {
+  const updateConfig = (key: string, value: string | boolean | number) => {
     if (selectedCard === 'flight') {
       setFlightConfig(prev => ({ ...prev, [key]: value }));
     } else {
@@ -61,17 +62,23 @@ export default function Dashboard() {
     }
   };
 
-  const updateNestedConfig = (parentKey: string, childKey: string, value: any) => {
+  const updateNestedConfig = (parentKey: string, childKey: string, value: string | boolean | number) => {
     if (selectedCard === 'flight') {
-      setFlightConfig(prev => ({
-        ...prev,
-        [parentKey]: { ...prev[parentKey as keyof typeof prev], [childKey]: value }
-      }));
+      setFlightConfig(prev => {
+        const parentObj = prev[parentKey as keyof typeof prev] as Record<string, string | boolean | number>;
+        return {
+          ...prev,
+          [parentKey]: { ...parentObj, [childKey]: value }
+        };
+      });
     } else {
-      setActivityConfig(prev => ({
-        ...prev,
-        [parentKey]: { ...prev[parentKey as keyof typeof prev], [childKey]: value }
-      }));
+      setActivityConfig(prev => {
+        const parentObj = prev[parentKey as keyof typeof prev] as Record<string, string | boolean | number>;
+        return {
+          ...prev,
+          [parentKey]: { ...parentObj, [childKey]: value }
+        };
+      });
     }
   };
 
@@ -99,12 +106,12 @@ export default function Dashboard() {
               <h1 className="text-xl lg:text-2xl font-bold text-white">OG Cards Studio</h1>
               <p className="text-neutral-400 text-sm">Design and preview large font email cards</p>
             </div>
-            <a
+            <Link
               href="/"
               className="bg-neutral-800 text-white px-4 py-2 rounded-lg hover:bg-neutral-700 transition-colors border border-neutral-700 text-sm font-medium self-start sm:self-auto"
             >
               ← Back to Main
-            </a>
+            </Link>
           </div>
         </div>
       </header>

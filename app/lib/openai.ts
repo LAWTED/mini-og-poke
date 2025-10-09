@@ -98,7 +98,7 @@ For activity/event emails:
     let extractedInfo: ExtractedEmailInfo;
     try {
       extractedInfo = JSON.parse(content);
-    } catch (parseError) {
+    } catch (_parseError) {
       // 如果JSON解析失败，返回默认值
       console.error('Failed to parse OpenAI response:', content);
       extractedInfo = {

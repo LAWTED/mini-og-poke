@@ -46,7 +46,7 @@ const TIMEZONE_REGEX = new RegExp(
   "gi"
 );
 
-export function FlightOG({ emailData, flightCardImage }: FlightOGProps) {
+export function FlightOG({ emailData }: FlightOGProps) {
   const flightNumber = normalizeFlightNumber(
     emailData.flightNumber,
     emailData.subject,
@@ -183,91 +183,7 @@ export function FlightOG({ emailData, flightCardImage }: FlightOGProps) {
           backgroundColor: "#000000",
           position: "relative",
           overflow: "hidden",
-          backgroundImage: `url('data:image/svg+xml;base64,${btoa(`
-            <svg viewBox="0 0 550 550" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="earth" cx="50%" cy="50%" r="45%">
-                  <stop offset="0%" style="stop-color:#1e40af"/>
-                  <stop offset="30%" style="stop-color:#3b82f6"/>
-                  <stop offset="70%" style="stop-color:#1e3a8a"/>
-                  <stop offset="100%" style="stop-color:#0f172a"/>
-                </radialGradient>
-                <linearGradient id="atmosphere" cx="50%" cy="50%" r="50%">
-                  <stop offset="85%" style="stop-color:transparent"/>
-                  <stop offset="100%" style="stop-color:#60a5fa;stop-opacity:0.3"/>
-                </linearGradient>
-              </defs>
-              
-              <!-- Space background -->
-              <rect width="100%" height="100%" fill="#0f172a"/>
-              
-              <!-- Stars -->
-              <circle cx="100" cy="80" r="1" fill="#ffffff" opacity="0.8"/>
-              <circle cx="200" cy="60" r="1.5" fill="#ffffff" opacity="0.6"/>
-              <circle cx="350" cy="90" r="1" fill="#ffffff" opacity="0.9"/>
-              <circle cx="450" cy="70" r="1" fill="#ffffff" opacity="0.7"/>
-              <circle cx="480" cy="150" r="1.5" fill="#ffffff" opacity="0.8"/>
-              <circle cx="80" cy="200" r="1" fill="#ffffff" opacity="0.6"/>
-              <circle cx="520" cy="400" r="1" fill="#ffffff" opacity="0.9"/>
-              <circle cx="50" cy="450" r="1.5" fill="#ffffff" opacity="0.7"/>
-              <circle cx="400" cy="480" r="1" fill="#ffffff" opacity="0.8"/>
-              
-              <!-- Earth -->
-              <circle cx="275" cy="275" r="200" fill="url(#earth)"/>
-              
-              <!-- Continents -->
-              <g opacity="0.6" fill="#22c55e">
-                <!-- Australia -->
-                <ellipse cx="320" cy="350" rx="40" ry="25" transform="rotate(-15 320 350)"/>
-                <!-- Asia -->
-                <ellipse cx="300" cy="220" rx="35" ry="45" transform="rotate(10 300 220)"/>
-                <!-- North America (partial) -->
-                <ellipse cx="180" cy="200" rx="25" ry="40" transform="rotate(-20 180 200)"/>
-              </g>
-              
-              <!-- Flight path -->
-              <g stroke="#60a5fa" stroke-width="3" fill="none" opacity="0.9">
-                <path d="M180 280 Q275 220 360 260" stroke-dasharray="5,5"/>
-              </g>
-              
-              <!-- Location markers -->
-              <g fill="#60a5fa">
-                <circle cx="180" cy="280" r="6"/>
-                <circle cx="360" cy="260" r="6"/>
-              </g>
-              
-              <!-- Location labels -->
-              <g fill="#ffffff" font-family="SF Pro Rounded, sans-serif" font-size="14" font-weight="600">
-                <rect x="140" y="295" width="40" height="20" rx="10" fill="#60a5fa"/>
-                <text x="160" y="308" text-anchor="middle">SIN</text>
-                
-                <rect x="340" y="240" width="40" height="20" rx="10" fill="#60a5fa"/>
-                <text x="360" y="253" text-anchor="middle">SFO</text>
-              </g>
-              
-              <!-- Geographic labels -->
-              <g fill="#ffffff" font-family="SF Pro Rounded, sans-serif" font-size="12" opacity="0.7">
-                <text x="200" y="160" text-anchor="middle">North</text>
-                <text x="200" y="175" text-anchor="middle">Pacific</text>
-                <text x="200" y="190" text-anchor="middle">Ocean</text>
-                
-                <text x="280" y="400" text-anchor="middle">AUSTRALIA</text>
-                
-                <text x="380" y="380" text-anchor="middle">South</text>
-                <text x="380" y="395" text-anchor="middle">Pacific</text>
-                <text x="380" y="410" text-anchor="middle">Ocean</text>
-              </g>
-              
-              <!-- Maps attribution -->
-              <g fill="#ffffff" font-family="SF Pro Rounded, sans-serif" font-size="10" opacity="0.6">
-                <text x="30" y="530">Maps</text>
-                <text x="70" y="530">Legal</text>
-              </g>
-              
-              <!-- Atmosphere glow -->
-              <circle cx="275" cy="275" r="210" fill="url(#atmosphere)" opacity="0.5"/>
-            </svg>
-          `)}')`,
+          backgroundImage: `url('https://mini-og-poke.vercel.app/flight-card.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

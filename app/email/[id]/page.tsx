@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
 
 interface EmailData {
   id: string;
@@ -62,12 +63,12 @@ export default function EmailPage() {
           <div className="text-6xl mb-4">📧</div>
           <h1 className="text-2xl font-bold text-gray-800 mb-2">Email Not Found</h1>
           <p className="text-gray-600 mb-4">{error || 'The requested email could not be found.'}</p>
-          <a
+          <Link
             href="/"
             className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
           >
             Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -99,12 +100,12 @@ export default function EmailPage() {
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-6">
-          <a
+          <Link
             href="/"
             className="inline-flex items-center text-blue-600 hover:text-blue-700 mb-4"
           >
             ← Back to Home
-          </a>
+          </Link>
           <h1 className="text-3xl font-bold text-gray-900">Email Summary</h1>
           <p className="text-gray-600">AI-generated analysis and summary</p>
         </div>
